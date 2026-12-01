@@ -2,7 +2,8 @@ FROM nousresearch/hermes-agent:latest@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e24
 
 USER root
 
-ARG KUBECTL_VERSION=v1.30.3
+# renovate: datasource=github-tags depName=kubernetes/kubernetes
+ARG KUBECTL_VERSION=v1.36.7
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -31,8 +32,11 @@ RUN apt-get update \
         fonts-crosextra-caladea \
         fontconfig \
         tzdata \
-    && curl -fsSLo /usr/local/bin/kubectl \
-        "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/$(dpkg --print-architecture)/kubectl" \
+    && kubectl_url="https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/$(dpkg --print-architecture)/kubectl" \
+    && curl -fsSLo /tmp/kubectl.sha256 "${kubectl_url}.sha256" \
+    && curl -fsSLo /usr/local/bin/kubectl "$kubectl_url" \
+    && echo "$(cat /tmp/kubectl.sha256)  /usr/local/bin/kubectl" | sha256sum -c - \
+    && rm /tmp/kubectl.sha256 \
     && chmod 0755 /usr/local/bin/kubectl \
     && kubectl version --client \
     && csvcut --version \

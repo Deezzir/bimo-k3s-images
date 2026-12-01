@@ -6,6 +6,27 @@
     {
       "matchManagers": ["dockerfile"],
       "pinDigests": true
+    },
+    {
+      "matchManagers": ["pip_requirements"],
+      "matchFileNames": ["images/comfyui/requirements-cu130.txt"],
+      "registryUrls": ["https://download.pytorch.org/whl/cu130/"],
+      "allowedVersions": "/\\+cu130$/",
+      "groupName": "ComfyUI CUDA 13 PyTorch"
+    },
+    {
+      "matchPackageNames": ["kubernetes/kubernetes"],
+      "matchUpdateTypes": ["major", "minor"],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^images\\/(comfyui|hermes)\\/Dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\r?\\nARG [A-Z_]+=(?<currentValue>[^\\s]+)"
+      ]
     }
   ]
 }

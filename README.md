@@ -8,6 +8,7 @@ Vendored container images for the Bimos k3s environment.
 | --- | --- | --- |
 | Hermes | `ghcr.io/deezzir/hermes` | Hermes Agent with Kubernetes, PDF, OCR, document conversion, spreadsheet, CSV, JSON (`jq`), YAML (`yq`), and archive tools. |
 | ComfyUI | `ghcr.io/deezzir/comfyui` | ComfyUI with PyTorch CUDA 13 support for ARM64 and AMD64. |
+| Actual Sync | `ghcr.io/deezzir/actual-sync` | Scheduled Actual Budget sync. |
 
 `kubectl` availability does not grant Kubernetes access. Grant the deployment only the required permissions through its ServiceAccount and RBAC bindings.
 

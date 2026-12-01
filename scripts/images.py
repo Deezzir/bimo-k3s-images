@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "images.yaml"
 REQUIRED_FIELDS = ("name", "context", "dockerfile", "image")
+SHARED_BUILD_FILES = {"images.yaml", "scripts/images.py", ".github/workflows/build.yaml"}
 
 
 def load_images():
@@ -49,7 +50,10 @@ def main():
             ).splitlines()
             selected = [
                 image for image in images
-                if any(path == image["context"] or path.startswith(f"{image['context']}/") for path in changed)
+                if any(
+                    path in SHARED_BUILD_FILES or path.startswith(f"{image['context']}/")
+                    for path in changed
+                )
             ]
             print_matrix(selected)
             return

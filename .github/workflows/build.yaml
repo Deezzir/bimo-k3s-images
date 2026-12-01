@@ -9,6 +9,12 @@ on:
       - images.yaml
       - scripts/images.py
       - .github/workflows/build.yaml
+  pull_request:
+    paths:
+      - images/**
+      - images.yaml
+      - scripts/images.py
+      - .github/workflows/build.yaml
   workflow_dispatch:
     inputs:
       image:
@@ -23,7 +29,7 @@ permissions:
 
 jobs:
   discover:
-    name: Select images to publish
+    name: Select images to build
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
@@ -33,7 +39,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Validate image catalog
         run: python3 scripts/images.py validate
@@ -41,11 +48,14 @@ jobs:
       - name: Select images
         id: matrix
         shell: bash
+        env:
+          IMAGE_INPUT: ${{ inputs.image }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            matrix="$(python3 scripts/images.py matrix '${{ inputs.image }}')"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            matrix="$(python3 scripts/images.py matrix "${IMAGE_INPUT:-all}")"
           else
-            matrix="$(python3 scripts/images.py changed '${{ github.event.before }}' '${{ github.sha }}')"
+            matrix="$(python3 scripts/images.py changed "$BASE_SHA" "$GITHUB_SHA")"
           fi
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           if [[ "$matrix" == '{"include":[]}' ]]; then
@@ -55,7 +65,7 @@ jobs:
           fi
 
   docker:
-    name: Build and publish ${{ matrix.image }}
+    name: Build ${{ matrix.image }}
     needs: discover
     if: needs.discover.outputs.has_images == 'true'
     runs-on: ubuntu-latest
@@ -65,6 +75,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -73,6 +85,7 @@ jobs:
         uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -86,15 +99,15 @@ jobs:
           FLUX_TAG="main-$(git show -s --format=%ct "$GITHUB_SHA")-${GITHUB_SHA::7}"
           echo "flux_tag=${FLUX_TAG}" >> "$GITHUB_OUTPUT"
 
-      - name: Build and push multi-arch image
+      - name: Build multi-arch image
         uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
           platforms: linux/amd64,linux/arm64
           tags: |
             ghcr.io/deezzir/${{ matrix.image }}:latest
             ghcr.io/deezzir/${{ matrix.image }}:${{ steps.tags.outputs.flux_tag }}
           cache-from: type=gha,scope=${{ matrix.name }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+          cache-to: ${{ github.event_name != 'pull_request' && format('type=gha,mode=max,scope={0}', matrix.name) || '' }}
