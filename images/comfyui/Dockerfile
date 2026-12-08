@@ -11,7 +11,7 @@ COPY requirements-cu130.txt requirements.txt /tmp/
 RUN pip install -r /tmp/requirements-cu130.txt
 
 # renovate: datasource=github-tags depName=Comfy-Org/ComfyUI
-ARG COMFYUI_VERSION=v0.47.3
+ARG COMFYUI_VERSION=v0.47.5
 RUN git clone --depth 1 --branch "$COMFYUI_VERSION" https://github.com/Comfy-Org/ComfyUI.git /app \
     && pip install -r /app/requirements.txt -r /tmp/requirements.txt
 
