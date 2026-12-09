@@ -17,6 +17,12 @@
       "context": "images/actual-sync",
       "dockerfile": "images/actual-sync/Dockerfile",
       "image": "actual-sync"
+    },
+    {
+      "name": "adminer",
+      "context": "images/adminer",
+      "dockerfile": "images/adminer/Dockerfile",
+      "image": "adminer"
     }
   ]
 }

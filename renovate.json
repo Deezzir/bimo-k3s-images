@@ -8,6 +8,11 @@
       "pinDigests": true
     },
     {
+      "matchFileNames": ["images/adminer/Dockerfile"],
+      "matchPackageNames": ["adminer", "vrana/adminer"],
+      "groupName": "Adminer image and driver"
+    },
+    {
       "matchManagers": ["pip_requirements"],
       "matchFileNames": ["images/comfyui/requirements-cu130.txt"],
       "registryUrls": ["https://download.pytorch.org/whl/cu130/"],
@@ -27,6 +32,14 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\r?\\nARG [A-Z_]+=(?<currentValue>[^\\s]+)"
       ]
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["images/adminer/Dockerfile"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\r?\\nARG [A-Z_]+=(?<currentValue>\\S+)\\r?\\nARG [A-Z_]+_SHA256=(?<currentDigest>[a-f0-9]{64})"
+      ],
+      "versioningTemplate": "semver-coerced"
     }
   ]
 }
