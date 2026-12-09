@@ -34,8 +34,10 @@ RUN set -eux; \
     unzip -q /tmp/adminer.zip -d /tmp; \
     cd "/tmp/adminer-${ADMINER_VERSION}"; \
     php compile.php drivers; \
-    install -m 644 drivers/mongo.php /var/www/html/plugins-enabled/000-mongo.php; \
+    install -m 644 drivers/mongo.php /var/www/html/plugins/drivers/mongo.php; \
     cd /; \
     rm -rf "/tmp/adminer-${ADMINER_VERSION}" /tmp/adminer.zip
+
+COPY mongo-plugin.php /var/www/html/plugins-enabled/000-mongo.php
 
 USER adminer
