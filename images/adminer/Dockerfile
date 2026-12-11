@@ -1,4 +1,4 @@
-FROM adminer:6.3.2-standalone@sha256:c03e38bb39280e0dd0fac4d7ecc444ab7a7640e6137cc923ec16dd85937ac766
+FROM adminer:6.3.2-standalone@sha256:e015fdd6b4fbe785851f034c5fa1455faa44cfea66904580cc101a9a24b918e1
 
 USER root
 
