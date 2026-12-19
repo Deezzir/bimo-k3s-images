@@ -3,8 +3,8 @@ FROM adminer:6.3.2-standalone@sha256:e015fdd6b4fbe785851f034c5fa1455faa44cfea669
 USER root
 
 # renovate: datasource=github-release-attachments depName=mongodb/mongo-php-driver
-ARG MONGODB_VERSION=2.5.10
-ARG MONGODB_SHA256=59a303f897de8cd865f0704ae35cc07ea7dec5b7f59cc674e0e4a2ca79cc4e12
+ARG MONGODB_VERSION=2.6.0
+ARG MONGODB_SHA256=9b7bf8089d09014c4a4b25151424f7304a28e4f90975da54d8d1f63cd2653d29
 
 RUN set -eux; \
     apk add --no-cache libstdc++ openssl; \
