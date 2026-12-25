@@ -11,6 +11,7 @@ RUN apt-get update \
         curl \
         csvkit \
         jq \
+        lxd-client \
         ocrmypdf \
         pandoc \
         poppler-utils \
@@ -41,6 +42,7 @@ RUN apt-get update \
     && kubectl version --client \
     && csvcut --version \
     && jq --version \
+    && lxc --version \
     && ocrmypdf --version \
     && pandoc --version \
     && pdftotext -v \
