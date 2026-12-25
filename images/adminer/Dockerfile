@@ -1,4 +1,4 @@
-FROM adminer:6.3.2-standalone@sha256:e015fdd6b4fbe785851f034c5fa1455faa44cfea66904580cc101a9a24b918e1
+FROM adminer:6.3.2-standalone@sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae
 
 USER root
 
@@ -21,8 +21,8 @@ RUN set -eux; \
     php --ri mongodb
 
 # renovate: datasource=github-release-attachments depName=vrana/adminer
-ARG ADMINER_SOURCE_TAG=v6.3.2
-ARG ADMINER_SOURCE_SHA256=39c09793e915ced1ce296e8640689872f45c4fa3d88b34faf351ae4837663592
+ARG ADMINER_SOURCE_TAG=v6.3.4
+ARG ADMINER_SOURCE_SHA256=a8f6f85f82c86d682711d89754647a6c2c6c31b8596d70a7bb2d18e27bb72e2f
 
 # The packaged Adminer needs a compiled driver rather than the source plugin.
 RUN set -eux; \
