@@ -5,7 +5,7 @@
     "": {
       "name": "actual-sync",
       "dependencies": {
-        "@actual-app/api": "26.12.0",
+        "@actual-app/api": "27.1.0",
       },
       "devDependencies": {
         "@types/node": "26.6.12",
@@ -14,9 +14,9 @@
     },
   },
   "packages": {
-    "@actual-app/api": ["@actual-app/api@26.12.0", "", { "dependencies": { "@actual-app/core": "26.12.0", "@actual-app/crdt": "3.1.4", "better-sqlite3": "^13.0.3", "compare-versions": "^6.1.1", "uuid": "^14.0.3" } }, "sha512-Tpzo/yleWR6+Nn3nDT0JET2vwceMG7kRuRy4ZRQ6idIlfOwKCHZwgetfg9GfqUHmV4Ai97UHo3KOnM6kwL5NiA=="],
+    "@actual-app/api": ["@actual-app/api@27.1.0", "", { "dependencies": { "@actual-app/core": "27.1.0", "@actual-app/crdt": "3.1.4", "better-sqlite3": "^13.0.3", "compare-versions": "^6.1.1", "uuid": "^14.0.3" } }, "sha512-GETn9Hb++eruW4FXhOv2ysmHlJ9kqEYRW44OsU50rQWl5Pw9pMevCDYuTFXfKqya2R9rJ1R3E3yRQQn5xlbxvQ=="],
 
-    "@actual-app/core": ["@actual-app/core@26.12.0", "", { "dependencies": { "@jlongster/sql.js": "^1.6.7", "@rschedule/core": "^1.5.0", "@rschedule/standard-date-adapter": "^1.5.0", "@sqlite.org/sqlite-wasm": "3.54.1-build1", "absurd-sql": "0.0.54", "better-sqlite3": "^13.0.3", "csv-parse": "^7.0.3", "csv-stringify": "^6.9.0", "date-fns": "^4.4.0", "es-toolkit": "^1.52.0", "fflate": "^0.8.3", "handlebars": "^4.7.10", "hyperformula": "^3.5.0", "lru-cache": "^11.5.3", "mitt": "^3.0.1", "uuid": "^14.0.3", "xml2js": "^0.6.2" } }, "sha512-S/upwX/GHMfI0Of5z2nwanScP0FzzHfDgXvfvmVG4QpBRFdTrdRQVK/FMJApzgvzyteM/Pz+4iEY1JhGRHBqkw=="],
+    "@actual-app/core": ["@actual-app/core@27.1.0", "", { "dependencies": { "@jlongster/sql.js": "^1.6.7", "@rschedule/core": "^1.5.0", "@rschedule/standard-date-adapter": "^1.5.0", "@sqlite.org/sqlite-wasm": "3.54.1-build1", "absurd-sql": "0.0.54", "better-sqlite3": "^13.0.3", "csv-parse": "^7.0.3", "csv-stringify": "^6.9.0", "date-fns": "^4.4.0", "es-toolkit": "^1.52.0", "fflate": "^0.8.3", "handlebars": "^4.7.10", "hyperformula": "^3.5.0", "lru-cache": "^11.5.3", "mitt": "^3.0.1", "uuid": "^14.0.3", "xml2js": "^0.6.2" } }, "sha512-U+A93h2PaUczcArbUnQAbEplX9GYeyaBZXK4MZpVedU2xMB+i80giVC5QhzW1DJpXuffbdCTH2kxKrvu1Q3Hzg=="],
 
     "@actual-app/crdt": ["@actual-app/crdt@3.1.4", "", { "dependencies": { "@bufbuild/protobuf": "^2.16.0", "murmurhash": "^2.0.1", "uuid": "^14.0.3" } }, "sha512-YSNj7kpTHCtJsxsQEks+IfyQOLYBXb4Xjs1Wm8KhSa4DOAcxySrEoFSZS+8h9v46SwMK9wtPfor43pvbaVfrEw=="],
 
